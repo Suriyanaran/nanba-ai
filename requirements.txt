@@ -4,6 +4,7 @@ sqlalchemy==2.0.35
 pydantic==2.9.2
 python-jose[cryptography]==3.3.0
 python-multipart==0.0.9
-groq
-python-dotenv
-httpx
+groq>=0.11.0
+python-dotenv>=1.0.0
+httpx>=0.27.0
+pytest>=8.0.0
