@@ -35,11 +35,18 @@ load_dotenv()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Safe database initialization and incremental column migration
-    Base.metadata.create_all(bind=engine)
-    try:
-        models.safe_upgrade_sqlite()
-    except Exception as e:
-        print(f"[DB Migration Warning] Column verification: {e}")
+    from database import DB_ENGINE, init_mongo_indexes
+    if DB_ENGINE == "mongo":
+        try:
+            init_mongo_indexes()
+        except Exception as e:
+            print(f"[MongoDB Atlas Warning] Index setup: {e}")
+    else:
+        Base.metadata.create_all(bind=engine)
+        try:
+            models.safe_upgrade_sqlite()
+        except Exception as e:
+            print(f"[DB Migration Warning] Column verification: {e}")
     yield
 
 
