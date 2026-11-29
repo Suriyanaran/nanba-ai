@@ -27,6 +27,7 @@ from routes import (
     complaint_routes,
     staff_routes,
     alert_routes,
+    mood_routes,
 )
 
 load_dotenv()
@@ -81,6 +82,7 @@ app.include_router(contact_routes.router)
 app.include_router(alert_routes.router)
 app.include_router(complaint_routes.router)
 app.include_router(staff_routes.router)
+app.include_router(mood_routes.router)
 
 
 @app.get("/")

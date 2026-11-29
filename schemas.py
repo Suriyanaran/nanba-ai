@@ -369,16 +369,41 @@ class ConsentRecordOut(BaseModel):
 
 class MoodCheckIn(BaseModel):
     mood_score: int = Field(..., ge=1, le=10)
-    stress_level: int = Field(..., ge=1, le=10)
+    stress_level: Optional[int] = Field(default=3, ge=1, le=10)
     note: Optional[str] = Field(None, max_length=1000)
+
+
+class MoodCheckInCreate(BaseModel):
+    mood_score: int = Field(..., ge=1, le=5, description="Mood score on 1-5 emoji scale")
+    note: Optional[str] = Field(None, max_length=1000)
+    stress_level: Optional[int] = Field(default=3, ge=1, le=5)
 
 
 class MoodLogOut(BaseModel):
     id: int
+    user_id: Optional[int] = None
     mood_score: int
-    stress_level: int
-    note: Optional[str]
+    stress_level: Optional[int] = 3
+    note: Optional[str] = None
     timestamp: datetime
 
     class Config:
         from_attributes = True
+
+
+class WeeklyMoodAverage(BaseModel):
+    week_number: int
+    week_label: str
+    start_date: str
+    end_date: str
+    average_mood: float
+    checkins_count: int
+
+
+class MoodTrendsResponse(BaseModel):
+    user_id: int
+    period_days: int = 30
+    total_checkins: int
+    overall_average_mood: Optional[float] = None
+    weekly_trends: List[WeeklyMoodAverage] = []
+    recent_logs: List[MoodLogOut] = []

@@ -4,6 +4,9 @@ import SafetyPlanPage from './pages/SafetyPlanPage';
 import TrustedContactsPage from './pages/TrustedContactsPage';
 import ComplaintPage from './pages/ComplaintPage';
 import StaffQueuePage from './pages/StaffQueuePage';
+import LandingPage from './pages/LandingPage';
+import MoodCheckinPage from './pages/MoodCheckinPage';
+import MoodTrendsPage from './pages/MoodTrendsPage';
 import CrisisModal from './components/CrisisModal';
 import { api, getAuthToken, setAuthToken, removeAuthToken, getUserRole, setUserRole } from './api/client';
 import './index.css';
@@ -206,22 +209,40 @@ function App() {
 
           <nav className="header-nav">
             <button 
+              className={`nav-tab ${activeTab === 'landing' ? 'active' : ''}`}
+              onClick={() => setActiveTab('landing')}
+            >
+              🏠 Home
+            </button>
+            <button 
               className={`nav-tab ${activeTab === 'chat' ? 'active' : ''}`}
               onClick={() => setActiveTab('chat')}
             >
               💬 Chat
             </button>
             <button 
-              className={`nav-tab ${activeTab === 'safety' ? 'active' : ''}`}
-              onClick={() => setActiveTab('safety')}
+              className={`nav-tab ${activeTab === 'mood' ? 'active' : ''}`}
+              onClick={() => setActiveTab('mood')}
             >
-              🛡️ Crisis & Helplines
+              ✨ Mood Check-in
+            </button>
+            <button 
+              className={`nav-tab ${activeTab === 'trends' ? 'active' : ''}`}
+              onClick={() => setActiveTab('trends')}
+            >
+              📊 Trends
             </button>
             <button 
               className={`nav-tab ${activeTab === 'contacts' ? 'active' : ''}`}
               onClick={() => setActiveTab('contacts')}
             >
-              🤝 Trusted Contacts
+              🤝 Trusted Network
+            </button>
+            <button 
+              className={`nav-tab ${activeTab === 'safety' ? 'active' : ''}`}
+              onClick={() => setActiveTab('safety')}
+            >
+              🛡️ Helplines
             </button>
             <button 
               className={`nav-tab ${activeTab === 'complaints' ? 'active' : ''}`}
@@ -233,7 +254,7 @@ function App() {
               className={`nav-tab ${activeTab === 'staff' ? 'active' : ''}`}
               onClick={() => setActiveTab('staff')}
             >
-              🩺 Counselor Queue
+              🩺 Counselor
             </button>
           </nav>
 
@@ -260,6 +281,13 @@ function App() {
 
         {/* Dynamic Body Content */}
         <main className="app-main-content">
+          {activeTab === 'landing' && (
+            <LandingPage 
+              onStartChat={() => setActiveTab('chat')} 
+              onOpenAuth={() => setShowAuthModal(true)} 
+            />
+          )}
+
           {activeTab === 'chat' && (
             <ChatPage 
               messages={messages}
@@ -274,6 +302,19 @@ function App() {
               onOpenContacts={() => setActiveTab('contacts')}
               onGroundingTip={() => setInput("Can you guide me through a calming breathing exercise?")}
               sessionId={sessionId}
+            />
+          )}
+
+          {activeTab === 'mood' && (
+            <MoodCheckinPage 
+              onNavigateToTrends={() => setActiveTab('trends')}
+              onNavigateToChat={() => setActiveTab('chat')}
+            />
+          )}
+
+          {activeTab === 'trends' && (
+            <MoodTrendsPage 
+              onNavigateToCheckin={() => setActiveTab('mood')}
             />
           )}
 

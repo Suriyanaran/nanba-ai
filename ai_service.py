@@ -11,6 +11,7 @@ from typing import List, Dict, Any, Optional
 from groq import Groq
 from dotenv import load_dotenv
 from policy_service import validate_ai_output
+from rag_service import retrieve_grounding_context, inject_grounding_to_prompt
 
 load_dotenv()
 
@@ -72,6 +73,14 @@ def generate_supportive_reply(
     sys_content = SYSTEM_PROMPT
     if extra_guidance:
         sys_content += f"\n\nAdditional Safety Context: {extra_guidance}"
+
+    # Selective RAG retrieval for informational queries
+    try:
+        grounding_data = retrieve_grounding_context(user_input, top_k=3)
+        if grounding_data:
+            sys_content = inject_grounding_to_prompt(sys_content, grounding_data)
+    except Exception as e:
+        print(f"[RAG Warning] Non-blocking retrieval failure: {e}")
 
     payload_messages = [{"role": "system", "content": sys_content}]
 

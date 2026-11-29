@@ -142,6 +142,15 @@ export const api = {
   getMyComplaints: () => request('/complaints/my'),
   getComplaintDetails: (id) => request(`/complaints/${id}`),
 
+  // Mood Check-in & Trends
+  submitMood: (moodScore, note = '', stressLevel = 3) =>
+    request('/api/mood', {
+      method: 'POST',
+      body: JSON.stringify({ mood_score: Number(moodScore), note, stress_level: Number(stressLevel) }),
+    }),
+  getMoodTrends: (userId) => request(`/api/mood/trends/${userId}`),
+  getMyMoodLogs: () => request('/api/mood/my'),
+
   // Staff & Counselor Queue
   getStaffQueue: () => request('/staff/queue'),
   getStaffRiskEvents: (filter = '') => request(`/staff/risk-events${filter ? `?status_filter=${filter}` : ''}`),
