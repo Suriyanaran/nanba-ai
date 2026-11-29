@@ -74,6 +74,10 @@ class TestNanbaSafetySuite(unittest.TestCase):
         self.token_counselor = create_access_token(self.counselor.id, role="counselor")
         self.token_admin = create_access_token(self.admin.id, role="admin")
 
+        from auth import chat_limiter, otp_limiter
+        chat_limiter.requests.clear()
+        otp_limiter.requests.clear()
+
     def tearDown(self):
         self.db.close()
 

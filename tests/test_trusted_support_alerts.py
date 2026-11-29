@@ -98,6 +98,10 @@ class TestTrustedSupportAlertsSuite(unittest.TestCase):
         self.token_student1 = create_access_token(self.student1.id, role="student")
         self.token_student2 = create_access_token(self.student2.id, role="student")
 
+        from auth import chat_limiter, otp_limiter
+        chat_limiter.requests.clear()
+        otp_limiter.requests.clear()
+
         # Set up a fully accepted, eligible trusted contact for student 1
         self.contact_eligible = models.TrustedContact(
             user_id=self.student1.id,

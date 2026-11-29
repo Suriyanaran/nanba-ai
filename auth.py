@@ -157,8 +157,9 @@ class SimpleRateLimiter:
 
 # OTP rate limiter: 5 requests per 5 minutes per phone
 otp_limiter = SimpleRateLimiter(max_requests=5, window_seconds=300)
-# Chat rate limiter: 45 messages per minute per user/ip
-chat_limiter = SimpleRateLimiter(max_requests=45, window_seconds=60)
+# Chat rate limiter: 20 messages per hour per user (Launch requirement)
+chat_hourly_limiter = SimpleRateLimiter(max_requests=20, window_seconds=3600)
+chat_limiter = chat_hourly_limiter
 
 
 # --- OTP Store ---

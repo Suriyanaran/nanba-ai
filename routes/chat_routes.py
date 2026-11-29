@@ -41,6 +41,7 @@ router = APIRouter(tags=["Chat"])
 
 
 @router.post("/chat")
+@router.post("/api/chat")
 def handle_chat_message(
     payload: schemas.ChatMessage,
     request: Request,
@@ -49,6 +50,7 @@ def handle_chat_message(
 ):
     """
     Core conversational endpoint with strict mental-health safety guardrails.
+    Enforces rate limit of 20 requests/hour/user.
     """
     # 1. Resolve active user (authenticated user or fallback to demo user for unauthenticated guest sessions)
     current_user = optional_user
@@ -60,13 +62,13 @@ def handle_chat_message(
             db.commit()
             db.refresh(current_user)
 
-    # 2. Rate limiting check
+    # 2. Rate limiting check (20 requests per hour per user)
     client_ip = request.client.host if request.client else "unknown"
-    limiter_key = f"{current_user.id}_{client_ip}"
+    limiter_key = f"chat_{current_user.id}_{client_ip}"
     if not chat_limiter.is_allowed(limiter_key):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Chat message rate limit exceeded. Please wait a moment before sending another message."
+            detail="Chat message rate limit exceeded (maximum 20 messages per hour). Please pause and try again later."
         )
 
     # 3. Resolve or initialize chat session

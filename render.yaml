@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: nanba-ai-backend
+    runtime: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: DB_ENGINE
+        value: mongo
+      - key: MONGODB_URI
+        sync: false # Set in Render Dashboard -> Environment
+      - key: MONGODB_DB_NAME
+        value: nanba
+      - key: GROQ_API_KEY
+        sync: false # Set in Render Dashboard -> Environment
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_EXPIRE_MINUTES
+        value: "10080"
+      - key: SMS_PROVIDER
+        value: mock
